@@ -1,0 +1,21 @@
+op 0 N 202 from 1996 73s
+jkp:world_ex_us 1 N 132 from 2007 27s
+jkp:world_ex_us 0 N 132 from 2001 23s
+opsub 1 N 114 from 2007 45s
+net 1 N 85 from 2010 28s
+net0.5 1 N 100 from 2007 61s
+nyse20 1 N 195 from 2002 127s
+nyse 1 N 198 from 2002 102s
+p5 1 N 202 from 2002 77s
+vw 1 N 189 from 2002 98s
+static types               k=5 ll -50413.8 death-minus-row 11.0 [-43.6,81.7] 
+partial death              k=6 ll -50402.8 death-minus-row 0.0 [0.0,0.0] {'b': 1.2774, 'pi0': 0.0029, 'lam': 0.0369, 'dl': 0.6379}
+types + age decay          k=6 ll -50411.4 death-minus-row 8.6 [-31.3,60.2] {'b': 1.3108, 'pi0': 0.294, 'dl': 0.5126, 'g': 0.0082}
+types + calendar decay     k=6 ll -50413.3 death-minus-row 10.5 [-40.5,77.0] {'b': 1.324, 'pi0': 0.2591, 'dl': 0.5494, 'g': 0.0037}
+death + age decay          k=7 ll -50401.6 death-minus-row -1.2 [-9.2,5.7] {'b': 1.298, 'pi0': 0.0894, 'lam': 0.0313, 'dl': 0.6289, 'g': 0.0001}
+death + calendar decay     k=7 ll -50412.1 death-minus-row 9.3 [-31.7,54.6] {'b': 2.0582, 'pi0': 0.5468, 'lam': 0.0694, 'dl': 0.6098, 'g': 0.0001}
+partial death + revival    k=7 ll -50308.8 death-minus-row -94.0 [-191.8,-0.2] {'b': 4.3, 'pi0': 0.9402, 'lam': 1.6106, 'dl': 0.865, 'eta/g': 0.2554}
+jkp:world_ex_us {'h0': 'types + calendar decay', 'h1': 'partial death', 'obs': np.float64(20.94617993250722), 'B': 199, 'p': np.float64(0.065), 'med': -1.9731574720935896, 'q95': 27.169431954163873, 'q99': 55.56802353222518, 'sd': 15.712667677875631}
+jkp:world_ex_us {'h0': 'types + age decay', 'h1': 'partial death', 'obs': np.float64(17.114042962959502), 'B': 199, 'p': np.float64(0.065), 'med': -4.842261936952127, 'q95': 18.60839034723758, 'q99': 52.737619964354906, 'sd': 15.162943680761758}
+jkp:world_ex_us {'h0': 'partial death', 'h1': 'partial death + revival', 'obs': np.float64(187.94133409713686), 'B': 199, 'p': np.float64(0.005), 'med': 33.163625606292044, 'q95': 127.76482045468583, 'q99': 154.78468477742783, 'sd': 41.18430212553098}
+op {'h0': 'types + publication step', 'h1': 'partial death', 'obs': np.float64(102.45375441838405), 'B': 199, 'p': np.float64(0.005), 'med': -20.07823012972949, 'q95': 8.699875846059875, 'q99': 23.90427388428426, 'sd': 17.322962383644292}

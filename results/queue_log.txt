@@ -1,0 +1,200 @@
+op B 200
+                          k     gap      lo      hi     med   le0
+no premium                2  575.81  329.16  856.04  595.08  0.00
+constant haircut          3  145.02   68.51  248.98  149.38  0.00
+publication step          4  130.08   59.00  210.41  135.08  0.00
+smooth decay              4   97.21   40.19  161.54  102.02  0.00
+calendar decay            4   85.83   20.12  171.18   94.24  0.00
+static types              5   69.89    1.62  153.10   68.89  0.02
+types + publication step  6   51.22    1.71  121.57   51.97  0.02
+types + age decay         6   16.46   -4.74   57.00   18.09  0.07
+types + calendar decay    6    5.18  -30.09   62.42    6.77  0.36
+full death                5    7.46   -0.16   32.71    9.72  0.12
+partial death             6    0.00    0.00    0.00    0.00  1.00
+death + calendar decay    7  -16.59  -37.02    0.07  -13.22  0.96
+partial death + revival   7  -51.92 -240.39    0.34  -42.05  0.88
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/joblib/externals/loky/backend/queues.py", line 159, in _feed
+    obj_ = dumps(obj, reducers=reducers)
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/joblib/externals/loky/backend/reduction.py", line 214, in dumps
+    dump(obj, buf, reducers=reducers, protocol=protocol)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/joblib/externals/loky/backend/reduction.py", line 207, in dump
+    _LokyPickler(file, reducers=reducers, protocol=protocol).dump(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/cloudpickle/cloudpickle.py", line 1327, in dump
+    return super().dump(obj)
+           ~~~~~~~~~~~~^^^^^
+ValueError: ctypes objects containing pointers cannot be pickled
+when serializing dict item '_K'
+when serializing dict item '__globals__'
+when serializing tuple item 1
+when serializing function state
+when serializing function object
+when serializing dict item 'll'
+when serializing dict item '__globals__'
+when serializing tuple item 1
+when serializing function state
+when serializing function object
+when serializing dict item 'fitY'
+when serializing dict item '__globals__'
+when serializing tuple item 1
+when serializing function state
+when serializing function object
+when serializing dict item 'lrs'
+when serializing dict item '__globals__'
+when serializing tuple item 1
+when serializing function state
+when serializing function object
+when serializing tuple item 0
+when serializing list item 0
+when serializing tuple item 0
+when serializing joblib.parallel.BatchedCalls reconstructor arguments
+when serializing joblib.parallel.BatchedCalls object
+when serializing dict item 'fn'
+when serializing joblib.externals.loky.process_executor._CallItem state
+when serializing joblib.externals.loky.process_executor._CallItem object
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "code/r5_hazard_null.py", line 21, in <module>
+    obs,x=lrs(y,[-.1,-.8,1.4,.27,.84,-2.9]); A=np.array(Parallel(-1)(delayed(null)(s,x) for s in range(BB))); o=pd.DataFrame(dict(split=names,lr=obs,p=[(1+(A[:,i]>=obs[i]).sum())/(BB+1) for i in range(4)],q50=np.median(A,0),q95=np.percentile(A,95,axis=0))); o.to_csv("../results/r5_hazard_null.csv",index=False); print(o.round(3).to_string())
+                                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/joblib/parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+_pickle.PicklingError: Could not pickle the task to send it to the workers.
+nyse20 N 195
+spec  k         ll      gap       lo      hi     b   pi0   lam    dl     g    s2    nu   rho  kept     C  below3     m    om   ph1   ph2
+  FD  6 -87439.372    0.000    0.000   0.000 1.454 0.692 0.143 0.795 0.000 1.274 4.551 0.857 0.567 0.371   0.841   NaN   NaN   NaN   NaN
+  FT  5 -87465.365   25.993  -13.270  66.002 0.550 0.490 0.000 0.665 0.000 1.276 4.559   NaN   NaN   NaN     NaN   NaN   NaN   NaN   NaN
+ FTA  6 -87442.352    2.980  -21.655  30.691 0.933 0.536 0.000 0.661 0.042 1.275 4.557   NaN   NaN   NaN     NaN   NaN   NaN   NaN   NaN
+ FTC  6 -87434.049   -5.323  -30.900  21.406 2.054 0.447 0.000 0.667 0.044 1.275 4.557   NaN   NaN   NaN     NaN   NaN   NaN   NaN   NaN
+ FDC  7 -87432.570   -6.802  -31.446  19.847 1.954 0.497 0.026 0.666 0.036 1.275 4.554 6.013 0.757 1.461   0.318   NaN   NaN   NaN   NaN
+  SD  7 -87433.501   -5.871  -18.086   7.138   NaN 0.497 0.124 0.744 0.000 1.274 4.547 0.549 0.545 0.250   0.938 0.556 0.330   NaN   NaN
+   S  4 -87492.132   52.761    3.138 103.672   NaN 0.000 0.000 0.000 0.000 1.276 4.565   NaN   NaN   NaN     NaN 0.016 0.041   NaN   NaN
+  ST  6 -87468.220   28.849   -9.100  66.551   NaN 0.581 0.000 0.698 0.000 1.276 4.555   NaN   NaN   NaN     NaN 0.026 0.073   NaN   NaN
+ FDM  8 -87281.846 -157.525 -307.664 -15.803 0.636 0.318 0.080 0.691 0.000 1.269 4.553 0.221 0.518 0.107   0.990   NaN   NaN 0.068 0.069
+ FTM  7 -87293.467 -145.905 -305.507   7.513 0.448 0.480 0.000 0.615 0.000 1.270 4.556   NaN   NaN   NaN     NaN   NaN   NaN 0.069 0.076
+nyse N 198
+spec  k         ll      gap       lo     hi     b   pi0   lam    dl     g    s2    nu   rho  kept     C  below3     m    om   ph1   ph2
+  FD  6 -89191.952    0.000    0.000  0.000 0.667 0.177 0.027 0.998 0.000 1.390 3.748 1.399 0.603 0.556   0.742   NaN   NaN   NaN   NaN
+  FT  5 -89206.880   14.928   -8.883 41.062 0.598 0.366 0.000 0.959 0.000 1.390 3.752   NaN   NaN   NaN     NaN   NaN   NaN   NaN   NaN
+ FTA  6 -89196.442    4.491  -18.277 28.217 1.266 0.750 0.000 0.710 0.030 1.389 3.757   NaN   NaN   NaN     NaN   NaN   NaN   NaN   NaN
+ FTC  6 -89198.824    6.872  -14.696 28.997 1.414 0.492 0.000 0.802 0.024 1.389 3.759   NaN   NaN   NaN     NaN   NaN   NaN   NaN   NaN
+ FDC  7 -89189.295   -2.657  -13.104  7.838 0.977 0.205 0.022 0.983 0.013 1.389 3.750 3.509 0.695 1.069   0.460   NaN   NaN   NaN   NaN
+  SD  7 -89178.561  -13.390  -34.238  5.125   NaN 0.186 0.030 0.987 0.000 1.389 3.738 1.980 0.634 0.724   0.702 0.064 0.073   NaN   NaN
+   S  4 -89237.637   45.685    7.895 89.417   NaN 0.000 0.000 0.000 0.000 1.390 3.756   NaN   NaN   NaN     NaN 0.014 0.045   NaN   NaN
+  ST  6 -89194.293    2.342  -22.477 27.141   NaN 0.382 0.000 0.929 0.000 1.390 3.744   NaN   NaN   NaN     NaN 0.033 0.071   NaN   NaN
+ FDM  8 -89043.999 -147.953 -326.204 -4.463 0.541 0.209 0.023 0.995 0.000 1.386 3.737 1.079 0.582 0.450   0.843   NaN   NaN 0.042 0.148
+ FTM  7 -89049.475 -142.477 -324.057  6.815 0.499 0.377 0.000 0.975 0.000 1.387 3.738   NaN   NaN   NaN     NaN   NaN   NaN 0.043 0.153
+p5 N 202
+spec  k         ll      gap       lo      hi     b   pi0   lam    dl     g    s2    nu    rho  kept     C  below3      m    om   ph1   ph2
+  FD  6 -90905.636    0.000    0.000   0.000 1.300 0.632 0.114 0.770 0.000 1.256 4.857  1.179 0.589 0.484   0.743    NaN   NaN   NaN   NaN
+  FT  5 -90967.017   61.380   -5.929 123.393 0.567 0.493 0.000 0.693 0.000 1.260 4.873    NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTA  6 -90922.447   16.811  -16.921  48.067 1.191 0.725 0.000 0.636 0.043 1.258 4.868    NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTC  6 -90899.952   -5.684  -35.831  25.652 1.864 0.384 0.000 0.742 0.042 1.257 4.866    NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FDC  7 -90897.089   -8.548  -42.849  24.824 1.704 0.328 0.010 0.803 0.037 1.257 4.860 25.351 0.893 2.719   0.079    NaN   NaN   NaN   NaN
+  SD  7 -90895.313  -10.324  -22.831   2.093   NaN 0.495 0.107 0.708 0.000 1.255 4.851  0.720 0.557 0.319   0.866 -0.133 4.257   NaN   NaN
+   S  4 -90998.433   92.797   18.304 165.011   NaN 0.000 0.000 0.000 0.000 1.259 4.881    NaN   NaN   NaN     NaN -0.031 0.056   NaN   NaN
+  ST  6 -90956.755   51.119  -13.070 110.102   NaN 0.539 0.000 0.673 0.000 1.258 4.867    NaN   NaN   NaN     NaN -0.043 0.088   NaN   NaN
+ FDM  8 -90690.134 -215.502 -395.697 -49.113 1.081 0.705 0.132 0.753 0.000 1.248 4.871  0.675 0.554 0.301   0.856    NaN   NaN 0.075 0.091
+ FTM  7 -90721.021 -184.615 -388.018  -0.128 0.453 0.496 0.000 0.649 0.000 1.250 4.880    NaN   NaN   NaN     NaN    NaN   NaN 0.077 0.110
+vw N 189
+spec  k         ll     gap       lo     hi     b   pi0   lam    dl     g    s2    nu   rho  kept     C  below3      m    om   ph1   ph2
+  FD  6 -85119.649   0.000    0.000  0.000 0.633 0.382 0.027 0.965 0.000 1.247 4.974 0.718 0.557 0.318   0.857    NaN   NaN   NaN   NaN
+  FT  5 -85121.522   1.873   -8.239 11.435 0.682 0.664 0.000 0.857 0.000 1.247 4.976   NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTA  6 -85120.724   1.076   -6.619  8.438 0.804 0.688 0.000 0.828 0.011 1.247 4.979   NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTC  6 -85121.157   1.509   -5.708  8.869 0.869 0.613 0.000 0.873 0.010 1.247 4.978   NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FDC  7 -85119.656   0.007   -0.297  0.336 0.651 0.386 0.027 0.963 0.001 1.247 4.973 0.770 0.561 0.338   0.825    NaN   NaN   NaN   NaN
+  SD  7 -85115.529  -4.120  -13.995  5.780   NaN 0.428 0.024 0.913 0.000 1.246 4.964 1.254 0.594 0.510   0.820 -0.012 0.087   NaN   NaN
+   S  4 -85133.045  13.397   -5.011 34.031   NaN 0.000 0.000 0.000 0.000 1.247 4.979   NaN   NaN   NaN     NaN -0.010 0.042   NaN   NaN
+  ST  6 -85116.837  -2.812  -15.969 10.947   NaN 0.623 0.000 0.833 0.000 1.247 4.965   NaN   NaN   NaN     NaN -0.056 0.101   NaN   NaN
+ FDM  8 -85042.958 -76.690 -168.626 11.608 0.559 0.469 0.021 0.907 0.000 1.244 4.973 0.642 0.552 0.288   0.894    NaN   NaN 0.046 0.058
+ FTM  7 -85043.438 -76.210 -169.267 13.370 0.591 0.667 0.000 0.844 0.000 1.244 4.973   NaN   NaN   NaN     NaN    NaN   NaN 0.046 0.059
+opsub N 114
+spec  k         ll      gap       lo      hi     b   pi0   lam    dl     g    s2    nu    rho  kept     C  below3      m    om   ph1   ph2
+  FD  6 -52948.869    0.000    0.000   0.000 0.974 0.358 0.054 0.788 0.000 1.319 4.403  2.600 0.662 0.878   0.570    NaN   NaN   NaN   NaN
+  FT  5 -52989.132   40.264   -8.266  88.648 0.746 0.581 0.000 0.721 0.000 1.323 4.426    NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTA  6 -52959.844   10.976  -11.743  34.175 1.174 0.626 0.000 0.690 0.034 1.321 4.429    NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTC  6 -52937.064  -11.805  -40.139  17.852 2.283 0.460 0.000 0.761 0.039 1.320 4.422    NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FDC  7 -52930.032  -18.837  -40.781   4.410 2.091 0.402 0.027 0.772 0.031 1.319 4.404 23.014 0.886 2.628   0.070    NaN   NaN   NaN   NaN
+  SD  7 -52931.932  -16.936  -30.712  -3.450   NaN 0.314 0.058 0.774 0.000 1.318 4.389  2.540 0.660 0.864   0.588 -0.110 0.556   NaN   NaN
+   S  4 -53020.655   71.786   -3.292 147.582   NaN 0.000 0.000 0.000 0.000 1.323 4.430    NaN   NaN   NaN     NaN -0.110 0.080   NaN   NaN
+  ST  6 -52975.305   26.437  -23.497  75.242   NaN 0.521 0.000 0.716 0.000 1.323 4.404    NaN   NaN   NaN     NaN -0.132 0.136   NaN   NaN
+ FDM  8 -52692.223 -256.646 -437.646 -92.278 0.640 0.350 0.041 0.805 0.000 1.309 4.347  1.563 0.612 0.606   0.789    NaN   NaN 0.099 0.154
+ FTM  7 -52702.604 -246.265 -433.085 -74.876 0.556 0.576 0.000 0.753 0.000 1.310 4.356    NaN   NaN   NaN     NaN    NaN   NaN 0.101 0.166
+net N 85
+spec  k         ll      gap       lo      hi     b   pi0   lam    dl     g    s2    nu   rho  kept     C  below3      m    om   ph1   ph2
+  FD  6 -40146.539    0.000    0.000   0.000 1.305 0.556 0.051 0.998 0.000 1.321 4.457 1.786 0.624 0.671   0.600    NaN   NaN   NaN   NaN
+  FT  5 -40164.172   17.633   -9.403  45.073 1.084 0.776 0.000 0.989 0.000 1.323 4.479   NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTA  6 -40157.779   11.240   -6.721  32.005 1.770 0.702 0.000 0.998 0.064 1.320 4.494   NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTC  6 -40158.156   11.616  -11.214  37.295 4.238 0.649 0.000 0.998 0.058 1.321 4.494   NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FDC  7 -40146.530   -0.009   -5.964   6.880 2.014 0.571 0.055 0.998 0.014 1.320 4.467 3.963 0.709 1.152   0.424    NaN   NaN   NaN   NaN
+  SD  7 -40130.782  -15.757  -35.042   1.336   NaN 0.208 0.028 0.998 0.000 1.319 4.434 1.258 0.594 0.511   0.682 -9.000 0.744   NaN   NaN
+   S  4 -40160.879   14.340  -15.356  43.498   NaN 0.000 0.000 0.000 0.000 1.321 4.469   NaN   NaN   NaN     NaN -0.152 0.075   NaN   NaN
+  ST  6 -40141.150   -5.390  -30.533  17.441   NaN 0.382 0.000 0.998 0.000 1.321 4.446   NaN   NaN   NaN     NaN -9.000 0.632   NaN   NaN
+ FDM  8 -39914.288 -232.251 -394.940 -93.682 0.940 0.633 0.041 0.998 0.000 1.306 4.391 1.180 0.589 0.485   0.682    NaN   NaN 0.107 0.162
+ FTM  7 -39917.905 -228.634 -394.200 -88.437 0.818 0.787 0.000 0.998 0.000 1.307 4.399   NaN   NaN   NaN     NaN    NaN   NaN 0.108 0.170
+net0.5 N 100
+spec  k         ll      gap       lo      hi     b   pi0   lam    dl     g    s2    nu   rho  kept     C  below3      m    om   ph1   ph2
+  FD  6 -47641.490    0.000    0.000   0.000 1.159 0.474 0.048 0.950 0.000 1.319 4.393 2.909 0.674 0.947    0.51    NaN   NaN   NaN   NaN
+  FT  5 -47667.296   25.806  -12.837  67.325 1.000 0.744 0.000 0.860 0.000 1.321 4.425   NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTA  6 -47659.901   18.411  -11.209  50.923 1.388 0.701 0.000 0.851 0.035 1.319 4.438   NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FTC  6 -47656.557   15.067  -15.349  48.093 2.590 0.565 0.000 0.903 0.042 1.319 4.439   NaN   NaN   NaN     NaN    NaN   NaN   NaN   NaN
+ FDC  7 -47641.392   -0.098   -2.338   2.286 1.284 0.480 0.047 0.946 0.004 1.319 4.394 3.636 0.699 1.093    0.46    NaN   NaN   NaN   NaN
+  SD  7 -47626.446  -15.044  -26.887  -4.686   NaN 0.230 0.036 0.998 0.000 1.319 4.362 2.371 0.652 0.824    0.58 -2.351 0.537   NaN   NaN
+   S  4 -47678.860   37.370  -13.915  90.779   NaN 0.000 0.000 0.000 0.000 1.321 4.421   NaN   NaN   NaN     NaN -0.076 0.065   NaN   NaN
+  ST  6 -47651.425    9.935  -34.703  52.288   NaN 0.450 0.000 0.918 0.000 1.321 4.391   NaN   NaN   NaN     NaN -0.562 0.202   NaN   NaN
+ FDM  8 -47402.284 -239.206 -419.492 -85.481 0.845 0.547 0.039 0.939 0.000 1.308 4.333 1.892 0.630 0.700    0.64    NaN   NaN 0.102 0.146
+ FTM  7 -47409.268 -232.222 -414.222 -71.852 0.782 0.759 0.000 0.874 0.000 1.308 4.348   NaN   NaN   NaN     NaN    NaN   NaN 0.104 0.156
+jkp:world_ex_us N 132
+spec  k         ll      gap       lo      hi     b   pi0   lam    dl     g    s2    nu   rho  kept     C  below3     m    om   ph1   ph2
+  FD  6 -50401.514    0.000    0.000   0.000 1.297 0.089 0.031 0.630 0.000 1.224 4.459 1.579 0.613 0.611   0.629   NaN   NaN   NaN   NaN
+  FT  5 -50413.802   12.288  -37.499  78.237 1.176 0.268 0.000 0.541 0.000 1.226 4.469   NaN   NaN   NaN     NaN   NaN   NaN   NaN   NaN
+ FTA  6 -50411.351    9.837  -26.366  57.280 1.311 0.294 0.000 0.512 0.008 1.226 4.474   NaN   NaN   NaN     NaN   NaN   NaN   NaN   NaN
+ FTC  6 -50413.267   11.753  -35.359  72.683 1.325 0.259 0.000 0.549 0.004 1.226 4.471   NaN   NaN   NaN     NaN   NaN   NaN   NaN   NaN
+ FDC  7 -50401.621    0.107   -0.073   0.282 1.301 0.088 0.031 0.631 0.000 1.224 4.459 1.602 0.614 0.618   0.629   NaN   NaN   NaN   NaN
+  SD  7 -50376.190  -25.324  -44.499  -6.939   NaN 0.001 0.024 0.707 0.000 1.223 4.441 2.927 0.675 0.951   0.515 5.209 0.537   NaN   NaN
+   S  4 -50393.252   -8.262  -70.904  68.108   NaN 0.000 0.000 0.000 0.000 1.225 4.449   NaN   NaN   NaN     NaN 0.190 0.127   NaN   NaN
+  ST  6 -50386.899  -14.615  -72.966  55.628   NaN 0.109 0.000 0.645 0.000 1.224 4.447   NaN   NaN   NaN     NaN 0.492 0.185   NaN   NaN
+ FDM  8 -50129.263 -272.252 -501.173 -83.215 0.820 0.010 0.021 0.629 0.000 1.209 4.441 0.956 0.574 0.407   0.788   NaN   NaN 0.097 0.181
+ FTM  7 -50132.011 -269.504 -482.932 -86.688 0.836 0.268 0.000 0.522 0.000 1.210 4.439   NaN   NaN   NaN     NaN   NaN   NaN 0.097 0.182
+{'src': 'nyse20', 'h0': 'FT', 'h1': 'FD', 'obs': np.float64(51.98613463452784), 'B': 199, 'p': np.float64(0.005), 'med': -0.07067260044277646, 'q95': 13.936141351555124, 'q99': 20.040867337183478}
+{'src': 'nyse', 'h0': 'FT', 'h1': 'FD', 'obs': np.float64(29.856394557398744), 'B': 199, 'p': np.float64(0.01), 'med': 0.3333719480142463, 'q95': 12.89288846135314, 'q99': 17.4558398350928}
+{'src': 'p5', 'h0': 'FT', 'h1': 'FD', 'obs': np.float64(122.76085043195053), 'B': 199, 'p': np.float64(0.005), 'med': 0.14277702366234735, 'q95': 17.94052153619994, 'q99': 24.31066146520494}
+{'src': 'net', 'h0': 'FT', 'h1': 'FD', 'obs': np.float64(35.26502080330101), 'B': 199, 'p': np.float64(0.005), 'med': 0.28481391092645936, 'q95': 9.736677024018718, 'q99': 19.741064430954868}
+{'src': 'opsub', 'h0': 'FT', 'h1': 'FD', 'obs': np.float64(80.52707235136768), 'B': 199, 'p': np.float64(0.005), 'med': 0.9556748104369035, 'q95': 14.86835990414838, 'q99': 22.00750146629614}
+vw B 200
+                          k    gap     lo      hi    med   le0
+no premium                2  76.74  29.26  161.08  80.86  0.00
+constant haircut          3  20.43   5.99   48.66  20.75  0.00
+publication step          4  18.95   3.96   39.55  19.06  0.01
+smooth decay              4  17.43   4.35   37.65  17.19  0.00
+calendar decay            4  19.33   4.54   38.44  18.86  0.01
+static types              5   1.86  -0.28   13.11   1.13  0.27
+types + publication step  6   1.75  -2.59   10.48   0.79  0.27
+types + age decay         6   1.07  -2.95    5.68   0.16  0.38
+types + calendar decay    6   1.51  -6.18    7.52   0.22  0.30
+full death                5   0.00  -0.30    7.91   0.09  0.44
+partial death             6   0.00   0.00    0.00   0.00  1.00
+death + calendar decay    7   0.04  -6.54    0.21   0.04  0.38
+partial death + revival   7   0.06  -0.22    0.24   0.07  0.14
+done

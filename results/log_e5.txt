@@ -1,0 +1,24 @@
+       filter_minus  model_mean    m_lo    m_hi  realised  quantile
+0  schedule_partial       14.31    4.91   24.63      2.58      0.01
+1       never_leave      173.76  131.08  212.27    164.43      0.31
+2          one_shot       23.09   16.08   31.75     20.27      0.25
+3       filter_full        1.37   -5.23    7.34     -1.05      0.23
+4     schedule_full       14.73    3.76   27.10      1.19      0.01
+5            raw_is      115.82   84.13  147.28    113.89      0.44
+6     const_haircut       25.70   13.83   38.37     12.50      0.01
+7           trail60       92.88   65.74  125.31     97.21      0.64
+8            oracle      -23.97  -31.98  -13.79       NaN       NaN
+9   filter_true_par       -6.35  -10.76   -1.69       NaN       NaN
+levels, model mean / realised
+                      0  0.025  0.975  util
+filter_partial     80.7   53.1  117.7  65.5
+schedule_partial   66.4   37.8   97.1  63.0
+never_leave       -93.1 -159.6  -21.0 -98.9
+one_shot           57.6   30.0   90.3  45.3
+filter_full        79.3   51.7  116.1  66.6
+schedule_full      66.0   40.5   93.4  64.4
+raw_is            -35.1  -92.6   28.1 -48.3
+const_haircut      55.0   19.0   95.5  53.0
+trail60           -12.2  -54.0   32.2 -31.7
+oracle            104.7   76.1  138.1   NaN
+filter_true_par    87.0   59.2  122.7   NaN
