@@ -34,10 +34,10 @@ where $\gamma$ is risk aversion and $\psi$ is the digamma function. The premium 
 
 | Question | Result | Where |
 |:--|:--|:--|
-| How much does the hidden date cost? | At the median U.S. factor, $\rho=1.87$, an investor who learns optimally keeps **63%** of the value at risk, if deaths account for the decline of premia | Table 2 |
-| Does planning for age pay in separate accounts? | An age-based schedule gains **12.8** units of utility over a constant haircut, 95% interval [1.8, 23.3] | Table 3 |
-| Does learning pay in a joint portfolio? | Outside the U.S. the Sharpe ratio is **2.48** with a filter and **2.06** with the schedule, difference 0.43 [0.17, 0.82]. In the U.S. it is 2.21 and 1.87, difference 0.33 [−0.16, 0.77] | Table 4 |
-| Does learning survive trading costs? | Net of the full spread the filter gains **19.1** units over the schedule [3.9, 34.9] | Table 5 |
+| How much does the hidden date cost? | At the median U.S. factor, $\rho=1.87$, an investor who learns optimally keeps **63%** of the value at risk, if deaths account for the decline of premia | Table&nbsp;2 |
+| Does planning for age pay in separate accounts? | An age-based schedule gains **12.8** units of utility over a constant haircut, 95% interval [1.8, 23.3] | Table&nbsp;3 |
+| Does learning pay in a joint portfolio? | Outside the U.S. the Sharpe ratio is **2.48** with a filter and **2.06** with the schedule, difference 0.43 [0.17, 0.82]. In the U.S. it is 2.21 and 1.87, difference 0.33 [−0.16, 0.77] | Table&nbsp;4 |
+| Does learning survive trading costs? | Net of the full spread the filter gains **19.1** units over the schedule [3.9, 34.9] | Table&nbsp;5 |
 
 <sub>Utility is per factor and year in units of 10⁻³/γ. Brackets are 95% block-bootstrap intervals.</sub>
 
@@ -56,8 +56,12 @@ pip install -r requirements.txt
 
 ```sh
 cd code
-python -c "from theory import C_filter, kappa; print(C_filter(1.87), kappa(1.87))"   # price (γ = 1), share kept
-python closed_form_check.py                                                          # check to 30 digits
+
+# price for γ = 1 (0.694) and share of the value at risk kept (0.629)
+python -c "from theory import C_filter, kappa; print(C_filter(1.87), kappa(1.87))"
+
+# independent check of the closed form with 30-digit arithmetic
+python closed_form_check.py
 ```
 
 **3. Download the data and run an experiment**
